@@ -37,7 +37,7 @@ def test_chlorine_threshold_rule_evaluation_latency() -> None:
         sensor_state = {"chlorine_ppm": 0.5 + (i % 3) * 0.5}  # Vary between 0.5 and 1.5
         
         start = time.perf_counter()
-        due = engine.due_rules([rule], now=now, sensor_state=sensor_state)
+        _ = engine.due_rules([rule], now=now, sensor_state=sensor_state)
         elapsed = (time.perf_counter() - start) * 1000  # Convert to milliseconds
         
         latencies.append(elapsed)
@@ -80,7 +80,7 @@ def test_safety_policy_evaluation_latency() -> None:
         )
         
         start = time.perf_counter()
-        decision = policy.evaluate("activate_chlorine_pump", reading)
+        _ = policy.evaluate("activate_chlorine_pump", reading=reading)
         elapsed = (time.perf_counter() - start) * 1000
         
         latencies.append(elapsed)
@@ -128,14 +128,14 @@ def test_combined_rule_and_safety_latency() -> None:
             quality=ReadingQuality.VALID if i % 5 != 0 else ReadingQuality.STALE,
         )
         
-        sensor_state = {"chlorine_ppm": reading.value}
+        sensor_state = {"chlorine_ppm": reading.value or 0.0}
         
         start = time.perf_counter()
         # First: Rule engine evaluates threshold
         due = engine.due_rules([rule], now=now, sensor_state=sensor_state)
         # Second: Safety policy validates pump activation if rule triggers
         if due:
-            decision = policy.evaluate("activate_chlorine_pump", reading)
+            _ = policy.evaluate("activate_chlorine_pump", reading=reading)
         elapsed = (time.perf_counter() - start) * 1000
         
         latencies.append(elapsed)

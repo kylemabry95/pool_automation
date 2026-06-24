@@ -11,6 +11,8 @@ Demonstrate that the Raspberry Pi can:
 - Show the dashboard in a browser on the Pi itself
 - Continue safe local automation when the cloud is unavailable
 
+For chlorine demos, include a GPIO-connected chlorine sensor and pump so you can show threshold-triggered dosing and stale-reading blocking.
+
 ## Hardware Setup
 
 Recommended demo hardware:

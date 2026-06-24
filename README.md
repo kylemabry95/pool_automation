@@ -17,6 +17,8 @@ The project is organized as a monorepo with three layers:
 - Supports component registration for heaters, pumps, valves, chlorinators, lights, and sensors
 - Rejects unsafe or offline remote commands and records the outcome
 
+The current feature set also includes chlorine sensor visibility, threshold-based dosing, manual override control, and GPIO binding for chlorine hardware.
+
 ## Documentation
 
 - [Getting Started](docs/getting-started.md)

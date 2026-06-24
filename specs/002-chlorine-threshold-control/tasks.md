@@ -111,11 +111,11 @@
 **Checkpoint**: ✅ US3 COMPLETE - GPIO-connected chlorine hardware binding with offline resilience and restart recovery.
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T040 [P] Add chlorine telemetry retention and alert lifecycle support in cloud/src/telemetry/retention.py and cloud/src/audit/retention.py
-- [ ] T041 [P] Add chlorine safety and recovery runbook updates in docs/operations/pool-automation-runbook.md (cover safe-state behavior, stale timeout tuning, fault recovery)
-- [ ] T042 [P] Add chlorine release notes template updates in docs/releases/pool-automation-template.md (document schema changes, stale timeout default, manual override policy)
-- [ ] T043 [P] Implement automated chlorine quickstart validation in edge/tests/integration/test_chlorine_quickstart_scenarios.py (cover Scenarios 1-5 with synthetic GPIO and offline simulation; CI-gated)
-- [ ] T044 [P] Validate performance test results against SC-001 and SC-004 (assert 95%ile UI latency < 5s, UI discovery within 10s; document baseline metrics)
+- [x] T040 [P] Add chlorine telemetry retention and alert lifecycle support in cloud/src/telemetry/retention.py and cloud/src/audit/retention.py
+- [x] T041 [P] Add chlorine safety and recovery runbook updates in docs/operations/pool-automation-runbook.md (cover safe-state behavior, stale timeout tuning, fault recovery)
+- [x] T042 [P] Add chlorine release notes template updates in docs/releases/pool-automation-template.md (document schema changes, stale timeout default, manual override policy)
+- [x] T043 [P] Implement automated chlorine quickstart validation in edge/tests/integration/test_chlorine_quickstart_scenarios.py (cover Scenarios 1-5 with synthetic GPIO and offline simulation; CI-gated)
+- [x] T044 [P] Validate performance test results against SC-001 and SC-004 (assert 95%ile UI latency < 5s, UI discovery within 10s; document baseline metrics)
 
 ## Dependencies & Story Order
 

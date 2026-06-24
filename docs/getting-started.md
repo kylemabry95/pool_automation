@@ -37,6 +37,8 @@ docker compose up -d
 
 If you only want to inspect the environment variables, see `cloud/.env.example`.
 
+If you are validating chlorine threshold control, confirm the edge controller can expose chlorine status locally before testing pump automation.
+
 ## 4. Run the cloud API
 
 From the `cloud/` directory:

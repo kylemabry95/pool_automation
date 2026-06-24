@@ -120,7 +120,6 @@
 2. Verify mappings are stored in edge/src/sync/queue.py persistence layer.
 3. Report a chlorine reading from the sensor to verify hardware works.
 4. Gracefully restart the edge controller.
-2. Restart the controller.
 5. After restart, verify GPIO mappings are restored from persistent store.
 6. Confirm sensor can report new readings (GPIO still functional).
 7. Verify threshold rule re-evaluates with fresh readings.
@@ -140,14 +139,29 @@
 - ✅ No conflict detection errors in logs
 - ✅ Offline telemetry queues preserved
 
-*** End Patch
-
 ## Scenario 5: Offline Operation
-1. Disconnect the Raspberry Pi from the network.
-2. Continue reporting chlorine readings.
-3. Re-evaluate the threshold rule.
-4. Confirm the pump still follows local logic.
 
-Expected outcomes:
+**Objective**: Validate that the chlorine workflow continues when cloud connectivity is unavailable.
+
+**Prerequisites**:
+- Edge controller configured with chlorine threshold automation
+- GPIO sensor and pump mappings persisted locally
+- Network connectivity can be disabled
+
+**Steps**:
+1. Disconnect the Raspberry Pi from the network.
+2. Continue reporting chlorine readings locally.
+3. Re-evaluate the threshold rule using local edge automation.
+4. Confirm the pump still follows local dosing logic.
+5. Reconnect the network and confirm queued telemetry syncs.
+
+**Expected Outcomes**:
 - Chlorine monitoring continues locally.
 - Automatic dosing does not depend on cloud connectivity.
+- Telemetry events queue while offline and replay later.
+
+**Success Criteria**:
+- ✅ Local threshold logic continues offline
+- ✅ Pump follows the cached local rule
+- ✅ Telemetry queues during disconnect
+- ✅ Telemetry sync resumes after reconnect

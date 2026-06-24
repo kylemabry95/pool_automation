@@ -9,6 +9,8 @@ Pool Automation Kit uses an edge-first architecture:
 - The frontend dashboard displays fleet health, component state, alerts, and remote command status.
 - Shared schemas keep command and telemetry formats consistent across layers.
 
+Chlorine threshold control extends this architecture with chlorine sensor visibility, local pump automation, and GPIO hardware mapping on the edge controller.
+
 ## Major Components
 
 ### Edge
@@ -32,6 +34,8 @@ The cloud layer handles:
 - Audit records
 - Rejected-command logging
 - Telemetry retention support
+
+For chlorine pools, the cloud API also exposes chlorine status, threshold updates, and manual override controls.
 
 ### Frontend
 

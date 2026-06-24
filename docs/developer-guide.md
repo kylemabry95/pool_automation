@@ -46,3 +46,5 @@ PYTHONPATH=cloud/src python -m pytest -q cloud/tests
 - Keep tenancy and authorization in the cloud layer.
 - Update docs whenever a command, schema, or workflow changes.
 - Use the runbook for operational procedures.
+
+Chlorine-specific implementation now spans the edge automation rule engine, GPIO adapter registry, cloud chlorine endpoints, and the pool detail dashboard.

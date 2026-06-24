@@ -6,7 +6,7 @@ from adapters.component_repository import ComponentRepository
 from adapters.component_service import ComponentService
 from adapters.registry import AdapterRegistry
 from automation.models import Component
-from fixtures.component_simulator import SimulatedAdapter
+from edge.tests.fixtures.component_simulator import SimulatedAdapter
 
 
 def test_component_add_disable_remove_flow() -> None:

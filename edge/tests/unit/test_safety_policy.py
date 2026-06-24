@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
-from automation.models import ChlorineReading, ReadingQuality, SensorStatus
+from automation.models import ChlorineReading, ReadingQuality
 from safety.policy import SafetyPolicyEvaluator
 
 
@@ -46,7 +46,7 @@ def test_blocks_chlorine_pump_when_reading_stale() -> None:
     
     assert stale_reading.is_safe_for_dosing() is False
     policy = SafetyPolicyEvaluator()
-    decision = policy.evaluate("activate_chlorine_pump", stale_reading)
+    decision = policy.evaluate("activate_chlorine_pump", reading=stale_reading)
     assert decision.approved is False
 
 
@@ -66,7 +66,7 @@ def test_blocks_chlorine_pump_when_reading_invalid() -> None:
     
     assert invalid_reading.is_safe_for_dosing() is False
     policy = SafetyPolicyEvaluator()
-    decision = policy.evaluate("activate_chlorine_pump", invalid_reading)
+    decision = policy.evaluate("activate_chlorine_pump", reading=invalid_reading)
     assert decision.approved is False
 
 
@@ -86,7 +86,7 @@ def test_blocks_chlorine_pump_when_reading_missing() -> None:
     
     assert missing_reading.is_safe_for_dosing() is False
     policy = SafetyPolicyEvaluator()
-    decision = policy.evaluate("activate_chlorine_pump", missing_reading)
+    decision = policy.evaluate("activate_chlorine_pump", reading=missing_reading)
     assert decision.approved is False
 
 
@@ -106,7 +106,7 @@ def test_allows_chlorine_pump_when_reading_valid() -> None:
     
     assert valid_reading.is_safe_for_dosing() is True
     policy = SafetyPolicyEvaluator()
-    decision = policy.evaluate("activate_chlorine_pump", valid_reading)
+    decision = policy.evaluate("activate_chlorine_pump", reading=valid_reading)
     assert decision.approved is True
 
 
@@ -126,7 +126,7 @@ def test_blocks_chlorine_pump_when_sensor_disconnected() -> None:
     
     assert reading.is_safe_for_dosing() is False
     policy = SafetyPolicyEvaluator()
-    decision = policy.evaluate("activate_chlorine_pump", reading)
+    decision = policy.evaluate("activate_chlorine_pump", reading=reading)
     assert decision.approved is False
 
 
@@ -147,5 +147,5 @@ def test_manual_override_respects_safety_policy() -> None:
     # Manual override should still be blocked if reading is unsafe
     assert stale_reading.is_safe_for_dosing() is False
     policy = SafetyPolicyEvaluator()
-    decision = policy.evaluate("manual_override_chlorine_pump", stale_reading)
+    decision = policy.evaluate("manual_override_chlorine_pump", reading=stale_reading)
     assert decision.approved is False

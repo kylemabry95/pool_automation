@@ -5,30 +5,9 @@ GPIO adapter model and registry support for chlorine hardware binding (T035).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
-from typing import Any, Optional
+from typing import Optional
 
-
-class GPIORole(str, Enum):
-    """GPIO component role (sensor vs actuator)."""
-    SENSOR = "sensor"
-    ACTUATOR = "actuator"
-
-
-@dataclass
-class GPIOMapping:
-    """GPIO pin mapping for a hardware component."""
-    component_id: str
-    pool_id: str
-    gpio_pin: int
-    role: GPIORole  # sensor or actuator
-    adapter_type: str  # gpio_analog, gpio_digital, etc.
-    enabled: bool = True
-    
-    @property
-    def is_valid(self) -> bool:
-        """Validate GPIO pin is in valid range (BCM: 0-27)."""
-        return 0 <= self.gpio_pin <= 27
+from adapters.base import GPIOMapping
 
 
 @dataclass

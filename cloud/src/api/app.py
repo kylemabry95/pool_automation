@@ -12,20 +12,20 @@ from auth.middleware import inject_identity
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Pool Automation Cloud API", version="0.1.0")
-    app.middleware("http")(inject_identity)
-    register_error_handlers(app)
-    app.include_router(pools_router)
-    app.include_router(components_router)
-    app.include_router(commands_router)
-    app.include_router(audit_router)
-    app.include_router(pool_profile_router)
+    application = FastAPI(title="Pool Automation Cloud API", version="0.1.0")
+    application.middleware("http")(inject_identity)
+    register_error_handlers(application)
+    application.include_router(pools_router)
+    application.include_router(components_router)
+    application.include_router(commands_router)
+    application.include_router(audit_router)
+    application.include_router(pool_profile_router)
 
-    @app.get("/health")
+    @application.get("/health")
     def health() -> dict[str, str]:
         return {"status": "ok"}
 
-    return app
+    return application
 
 
 app = create_app()

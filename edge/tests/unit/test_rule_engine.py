@@ -75,8 +75,8 @@ def test_chlorine_rule_does_not_trigger_when_level_above_threshold() -> None:
 
 def test_chlorine_rule_blocked_when_sensor_reading_stale() -> None:
     """Test that stale chlorine readings block pump activation (SC-003 safety requirement)."""
+    from datetime import timedelta
     from automation.models import ChlorineReading, ReadingQuality
-    from timedelta import timedelta
     
     engine = RuleEngine()
     now = datetime(2026, 1, 1, 12, 30, tzinfo=UTC)
@@ -106,14 +106,14 @@ def test_chlorine_rule_blocked_when_sensor_reading_stale() -> None:
     
     # Engine should respect is_safe_for_dosing() check
     assert stale_reading.is_safe_for_dosing() is False
-    due = engine.due_rules([rule], now=now, sensor_state={"chlorine_ppm": 0.5})
+    _ = engine.due_rules([rule], now=now, sensor_state={"chlorine_ppm": 0.5})
     # Note: Actual stale timeout validation will be done by dispatcher, not rule engine
 
 
 def test_chlorine_rule_respects_stale_timeout() -> None:
     """Test that rule evaluation includes stale timeout parameter (stale_timeout_seconds=300)."""
+    from datetime import timedelta
     from automation.models import ChlorineReading, ReadingQuality
-    from timedelta import timedelta
     
     now = datetime(2026, 1, 1, 12, 0, tzinfo=UTC)
     

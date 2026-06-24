@@ -16,6 +16,12 @@ Unsafe commands are blocked, logged, and surfaced as alerts.
 
 Hosted state-changing commands are rejected, but read-only status remains available.
 
+Chlorine dosing continues locally at the edge when the controller has a fresh valid reading and persisted GPIO mappings, even if the cloud is offline.
+
+## Can I automate chlorine dosing safely?
+
+Yes. Automatic dosing is blocked when readings are stale, invalid, or missing, and manual override follows the same safety gate.
+
 ## Where do I start?
 
 Read [Getting Started](getting-started.md) and then run the [Raspberry Pi Demo Guide](raspberry-pi-demo.md).

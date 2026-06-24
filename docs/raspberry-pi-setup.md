@@ -20,6 +20,8 @@ This page describes the minimum setup for running the system on a Raspberry Pi.
 6. Optionally start the cloud service on the Pi or point to a reachable cloud instance.
 7. Open the dashboard or API endpoints from the Pi browser.
 
+If you are setting up chlorine hardware, reserve separate BCM pins for the chlorine sensor and chlorine pump and confirm they are saved in the controller configuration.
+
 ## Demo Access
 
 The key demo requirement is that the application must be reachable from the Pi itself. That is satisfied by binding services to `0.0.0.0` and using the Pi browser to load the service URLs.
