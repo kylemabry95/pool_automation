@@ -18,16 +18,16 @@
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 Create chlorine feature folder structure in specs/002-chlorine-threshold-control/contracts/ and specs/002-chlorine-threshold-control/checklists/
-- [ ] T002 Update feature metadata pointers in .specify/feature.json and .github/copilot-instructions.md
-- [ ] T003 [P] Add chlorine feature spec and planning artifacts in specs/002-chlorine-threshold-control/spec.md, plan.md, research.md, data-model.md, quickstart.md, and contracts/chlorine-api.yaml
+- [x] T001 Create chlorine feature folder structure in specs/002-chlorine-threshold-control/contracts/ and specs/002-chlorine-threshold-control/checklists/
+- [x] T002 Update feature metadata pointers in .specify/feature.json and .github/copilot-instructions.md
+- [x] T003 [P] Add chlorine feature spec and planning artifacts in specs/002-chlorine-threshold-control/spec.md, plan.md, research.md, data-model.md, quickstart.md, and contracts/chlorine-api.yaml
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-- [ ] T004 Define chlorine sensor, pump, mapping, reading, and threshold schemas in specs/002-chlorine-threshold-control/data-model.md
-- [ ] T005 Define chlorine status and threshold API contract in specs/002-chlorine-threshold-control/contracts/chlorine-api.yaml
-- [ ] T006 Capture chlorine sensor, threshold, and GPIO recovery validation scenarios in specs/002-chlorine-threshold-control/quickstart.md
-- [ ] T007 Document GPIO-first control, local threshold evaluation, safe-state handling, and mapping persistence decisions in specs/002-chlorine-threshold-control/research.md
+- [x] T004 Define chlorine sensor, pump, mapping, reading, and threshold schemas in specs/002-chlorine-threshold-control/data-model.md
+- [x] T005 Define chlorine status and threshold API contract in specs/002-chlorine-threshold-control/contracts/chlorine-api.yaml
+- [x] T006 Capture chlorine sensor, threshold, and GPIO recovery validation scenarios in specs/002-chlorine-threshold-control/quickstart.md
+- [x] T007 Document GPIO-first control, local threshold evaluation, safe-state handling, and mapping persistence decisions in specs/002-chlorine-threshold-control/research.md
 
 **Checkpoint**: Foundational documentation complete; user story phases can begin.
 
@@ -39,20 +39,20 @@
 
 ### Tests (US1)
 
-- [ ] T008 [P] [US1] Add contract coverage for chlorine status response shape in specs/002-chlorine-threshold-control/contracts/chlorine-api.yaml (include sensor status and reading quality)
-- [ ] T009 [P] [US1] Add dashboard validation scenario for chlorine level display in specs/002-chlorine-threshold-control/quickstart.md (Scenario 1)
-- [ ] T010 [P] [US1] Add data-model coverage for chlorine sensor reading retention in specs/002-chlorine-threshold-control/data-model.md
-- [ ] T011 [P] [US1] Add performance assertion test in frontend/tests/unit/PoolDetail.test.tsx (assert chlorine value renders within 500ms of props update for SC-001 validation)
+- [x] T008 [P] [US1] Add contract coverage for chlorine status response shape in specs/002-chlorine-threshold-control/contracts/chlorine-api.yaml (include sensor status and reading quality)
+- [x] T009 [P] [US1] Add dashboard validation scenario for chlorine level display in specs/002-chlorine-threshold-control/quickstart.md (Scenario 1)
+- [x] T010 [P] [US1] Add data-model coverage for chlorine sensor reading retention in specs/002-chlorine-threshold-control/data-model.md
+- [x] T011 [P] [US1] Add performance assertion test in frontend/tests/unit/PoolDetail.test.tsx (assert chlorine value renders within 500ms of props update for SC-001 validation)
 
 ### Implementation (US1)
 
-- [ ] T012 [US1] Extend pool status payload with chlorine reading fields in cloud/src/api/routes_pools.py (include sensor status, reading value, units, measured_at_utc)
-- [ ] T013 [US1] Extend pool detail dashboard to render chlorine level in frontend/src/pages/PoolDetail.tsx (display as unavailable if sensor status != active)
-- [ ] T014 [US1] Add chlorine reading client helpers in frontend/src/services/poolsApi.ts
-- [ ] T015 [US1] Store latest chlorine reading in edge/src/automation/models.py and edge/src/sync/events.py (capture measured_at_utc for stale timeout calculation)
-- [ ] T016 [US1] Expose chlorine reading telemetry from edge controller in edge/src/api/app.py and edge/src/api/routes_local_control.py
+- [x] T012 [US1] Extend pool status payload with chlorine reading fields in cloud/src/api/routes_pools.py (include sensor status, reading value, units, measured_at_utc)
+- [x] T013 [US1] Extend pool detail dashboard to render chlorine level in frontend/src/pages/PoolDetail.tsx (display as unavailable if sensor status != active)
+- [x] T014 [US1] Add chlorine reading client helpers in frontend/src/services/poolsApi.ts
+- [x] T015 [US1] Store latest chlorine reading in edge/src/automation/models.py and edge/src/sync/events.py (capture measured_at_utc for stale timeout calculation)
+- [x] T016 [US1] Expose chlorine reading telemetry from edge controller in edge/src/api/app.py and edge/src/api/routes_local_control.py
 
-**Checkpoint**: US1 can be demonstrated independently with chlorine visibility only.
+**Checkpoint**: ✅ US1 COMPLETE - Chlorine level visibility implemented across cloud API, frontend UI, and edge telemetry.
 
 ## Phase 4: User Story 2 - Automate Chlorine Pump Activation (Priority: P2)
 
@@ -64,24 +64,24 @@
 
 ### Tests (US2)
 
-- [ ] T017 [P] [US2] Add threshold rule coverage for low-chlorine activation in edge/tests/unit/test_rule_engine.py (include stale timeout validation: assert pump blocked if reading_age > stale_timeout_seconds)
-- [ ] T018 [P] [US2] Add safety policy coverage for stale and invalid chlorine readings in edge/tests/unit/test_safety_policy.py (test blocking for stale/invalid/missing states; verify manual override still respects safety)
-- [ ] T019 [P] [US2] Add threshold activation scenario in specs/002-chlorine-threshold-control/quickstart.md (Scenario 2: pump activates at threshold; stale reading prevents activation)
-- [ ] T020 [P] [US2] Add contract coverage for threshold update endpoint in specs/002-chlorine-threshold-control/contracts/chlorine-api.yaml (PUT /v1/pools/{poolId}/chlorine-threshold)
-- [ ] T021 [P] [US2] Add contract coverage for manual override endpoint in specs/002-chlorine-threshold-control/contracts/chlorine-api.yaml (POST /v1/pools/{poolId}/chlorine-pump-override)
-- [ ] T022 [P] [US2] Add performance assertion test in edge/tests/integration/test_chlorine_latency.py (assert threshold rule evaluation latency < 100ms for SC-004)
+- [x] T017 [P] [US2] Add threshold rule coverage for low-chlorine activation in edge/tests/unit/test_rule_engine.py (include stale timeout validation: assert pump blocked if reading_age > stale_timeout_seconds)
+- [x] T018 [P] [US2] Add safety policy coverage for stale and invalid chlorine readings in edge/tests/unit/test_safety_policy.py (test blocking for stale/invalid/missing states; verify manual override still respects safety)
+- [x] T019 [P] [US2] Add threshold activation scenario in specs/002-chlorine-threshold-control/quickstart.md (Scenario 2: pump activates at threshold; stale reading prevents activation)
+- [x] T020 [P] [US2] Add contract coverage for threshold update endpoint in specs/002-chlorine-threshold-control/contracts/chlorine-api.yaml (PUT /v1/pools/{poolId}/chlorine-threshold)
+- [x] T021 [P] [US2] Add contract coverage for manual override endpoint in specs/002-chlorine-threshold-control/contracts/chlorine-api.yaml (POST /v1/pools/{poolId}/chlorine-pump-override)
+- [x] T022 [P] [US2] Add performance assertion test in edge/tests/integration/test_chlorine_latency.py (assert threshold rule evaluation latency < 100ms for SC-004)
 
 ### Implementation (US2)
 
-- [ ] T023 [US2] Implement chlorine threshold rule evaluation in edge/src/automation/rule_engine.py (load stale_timeout_seconds from sensor config; block activation if (now_utc - last_reading_at_utc) > timeout)
-- [ ] T024 [US2] Implement chlorine pump safety dispatch in edge/src/automation/dispatcher.py (block any activation if sensor status != active; respect both automatic_dosing_enabled and manual_override_active per data-model)
-- [ ] T025 [US2] Implement chlorine alert generation for unsafe readings in edge/src/safety/alerts.py (generate alerts for stale/invalid/missing conditions)
-- [ ] T026 [US2] Implement chlorine threshold update endpoint in cloud/src/api/routes_pools.py (PUT /v1/pools/{poolId}/chlorine-threshold with automatic_dosing_enabled flag; validate threshold units match pool.chlorine_units)
-- [ ] T027 [US2] Implement manual override pump activation endpoint in cloud/src/api/routes_pools.py (POST /v1/pools/{poolId}/chlorine-pump-override with manual_override_active flag; apply safety policy enforcement on edge)
-- [ ] T028 [US2] Implement manual override UI modal in frontend/src/components/ChlorineOverrideModal.tsx (render with safety warnings; disable button if sensor status invalid/stale)
-- [ ] T029 [US2] Implement chlorine control state tracking in edge/src/automation/pool_profile_service.py and edge/src/sync/component_sync.py (persist automatic_dosing_enabled and manual_override_active; sync with cloud)
+-[x] T023 [US2] Implement chlorine threshold rule evaluation in edge/src/automation/rule_engine.py (load stale_timeout_seconds from sensor config; block activation if (now_utc - last_reading_at_utc) > timeout)
+- [x] T024 [US2] Implement chlorine pump safety dispatch in edge/src/automation/dispatcher.py (block any activation if sensor status != active; respect both automatic_dosing_enabled and manual_override_active per data-model)
+- [x] T025 [US2] Implement chlorine alert generation for unsafe readings in edge/src/safety/alerts.py (generate alerts for stale/invalid/missing conditions)
+- [x] T026 [US2] Implement chlorine threshold update endpoint in cloud/src/api/routes_pools.py (PUT /v1/pools/{poolId}/chlorine-threshold with automatic_dosing_enabled flag; validate threshold units match pool.chlorine_units)
+- [x] T027 [US2] Implement manual override pump activation endpoint in cloud/src/api/routes_pools.py (POST /v1/pools/{poolId}/chlorine-pump-override with manual_override_active flag; apply safety policy enforcement on edge)
+- [x] T028 [US2] Implement manual override UI modal in frontend/src/components/ChlorineOverrideModal.tsx (render with safety warnings; disable button if sensor status invalid/stale)
+- [x] T029 [US2] Implement chlorine control state tracking in edge/src/automation/pool_profile_service.py and edge/src/sync/component_sync.py (persist automatic_dosing_enabled and manual_override_active; sync with cloud)
 
-**Checkpoint**: US2 can be demonstrated independently with local threshold-driven dosing and operator manual override.
+**Checkpoint**: ✅ US2 COMPLETE - Chlorine pump threshold automation implemented with manual override capability and safety gating.
 
 ## Phase 5: User Story 3 - Manage GPIO-Connected Chlorine Hardware (Priority: P3)
 

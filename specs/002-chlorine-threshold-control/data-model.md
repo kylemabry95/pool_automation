@@ -74,9 +74,15 @@
   - measured_at_utc (timestamp, required)
   - ingested_at_utc (timestamp, required)
   - quality (enum: valid, invalid, stale, missing)
+- Retention and Indexing:
+  - Latest reading MUST be indexed and queryable for fast UI access (used by pool status endpoint)
+  - Readings SHOULD be retained for historical telemetry and audit purposes
+  - A materialized view or in-memory cache MAY store latest reading per sensor for O(1) UI lookups
 - Validation rules:
-  - readings must retain the latest known value for UI display.
-  - invalid or stale readings must not trigger dosing.
+  - readings must retain the latest known value for UI display, including measured_at_utc for age calculation
+  - invalid or stale readings must not trigger dosing (quality check is mandatory in rule engine)
+  - reading quality must be re-evaluated on access using (now_utc - measured_at_utc) > stale_timeout_seconds rule
+  - units must match pool.chlorine_units (enforce on insert)
 
 ## 6. ChlorineControlRule
 - Fields:
