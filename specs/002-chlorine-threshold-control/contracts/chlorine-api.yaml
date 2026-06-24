@@ -1,0 +1,89 @@
+openapi: 3.1.0
+info:
+  title: Chlorine Threshold Control API
+  version: 0.1.0
+  description: Contract for viewing chlorine readings and configuring chlorine threshold control.
+servers:
+  - url: https://api.example.com
+paths:
+  /v1/pools/{poolId}/chlorine:
+    get:
+      summary: Get the latest chlorine reading and control state
+      parameters:
+        - in: path
+          name: poolId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Chlorine status payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChlorineStatus'
+  /v1/pools/{poolId}/chlorine-threshold:
+    put:
+      summary: Update the chlorine threshold for a pool
+      parameters:
+        - in: path
+          name: poolId
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChlorineThresholdUpdate'
+      responses:
+        '200':
+          description: Updated threshold state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChlorineThresholdState'
+components:
+  schemas:
+    ChlorineStatus:
+      type: object
+      required: [poolId, chlorineLevel, units, sensorStatus, pumpState, updatedAtUtc]
+      properties:
+        poolId:
+          type: string
+        chlorineLevel:
+          type: number
+          nullable: true
+        units:
+          type: string
+        sensorStatus:
+          type: string
+          enum: [active, disconnected, invalid, stale, unknown]
+        pumpState:
+          type: string
+          enum: [off, on, faulted, unknown]
+        updatedAtUtc:
+          type: string
+          format: date-time
+    ChlorineThresholdUpdate:
+      type: object
+      required: [thresholdValue, automaticDosingEnabled]
+      properties:
+        thresholdValue:
+          type: number
+        automaticDosingEnabled:
+          type: boolean
+    ChlorineThresholdState:
+      type: object
+      required: [poolId, thresholdValue, automaticDosingEnabled, updatedAtUtc]
+      properties:
+        poolId:
+          type: string
+        thresholdValue:
+          type: number
+        automaticDosingEnabled:
+          type: boolean
+        updatedAtUtc:
+          type: string
+          format: date-time
