@@ -1,0 +1,294 @@
+openapi: 3.1.0
+info:
+  title: Pool Automation Hosted API
+  version: 0.1.0
+  description: Contract for hosted multi-pool visibility and remote operations.
+servers:
+  - url: https://api.example.com
+security:
+  - bearerAuth: []
+paths:
+  /v1/pools:
+    get:
+      summary: List pools visible to caller scope
+      operationId: listPools
+      responses:
+        '200':
+          description: Pools in authorized scope
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PoolSummary'
+  /v1/pools/{poolId}/status:
+    get:
+      summary: Get current pool status and component states
+      operationId: getPoolStatus
+      parameters:
+        - in: path
+          name: poolId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Status payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PoolStatus'
+        '403':
+          description: Caller not authorized for pool scope
+  /v1/pools/{poolId}/components:
+    post:
+      summary: Register component for pool
+      operationId: createComponent
+      parameters:
+        - in: path
+          name: poolId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateComponentRequest'
+      responses:
+        '201':
+          description: Component created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Component'
+        '409':
+          description: Duplicate or invalid component registration
+  /v1/pools/{poolId}/commands:
+    post:
+      summary: Submit hosted command for pool/component
+      operationId: submitHostedCommand
+      parameters:
+        - in: path
+          name: poolId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HostedCommandRequest'
+      responses:
+        '202':
+          description: Command accepted for edge evaluation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HostedCommandAccepted'
+        '409':
+          description: Rejected by conflict or safety policy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommandRejected'
+        '423':
+          description: Edge offline, state-changing command rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommandRejected'
+  /v1/pools/{poolId}/alerts:
+    get:
+      summary: List active and recent alerts
+      operationId: listAlerts
+      parameters:
+        - in: path
+          name: poolId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Alert list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Alert'
+  /v1/pools/{poolId}/audit:
+    get:
+      summary: List audit records for pool
+      operationId: listAuditRecords
+      parameters:
+        - in: path
+          name: poolId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Audit list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AuditRecord'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    PoolSummary:
+      type: object
+      required: [poolId, name, timezone, online]
+      properties:
+        poolId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        timezone:
+          type: string
+        online:
+          type: boolean
+    PoolStatus:
+      type: object
+      required: [poolId, online, components, updatedAtUtc]
+      properties:
+        poolId:
+          type: string
+          format: uuid
+        online:
+          type: boolean
+        components:
+          type: array
+          items:
+            $ref: '#/components/schemas/Component'
+        updatedAtUtc:
+          type: string
+          format: date-time
+    Component:
+      type: object
+      required: [componentId, category, displayName, operationalState]
+      properties:
+        componentId:
+          type: string
+          format: uuid
+        category:
+          type: string
+        displayName:
+          type: string
+        operationalState:
+          type: string
+          enum: [enabled, disabled, faulted, unknown]
+        capabilityProfile:
+          type: object
+          additionalProperties: true
+    CreateComponentRequest:
+      type: object
+      required: [adapterType, category, displayName, capabilityProfile]
+      properties:
+        adapterType:
+          type: string
+        category:
+          type: string
+        displayName:
+          type: string
+        capabilityProfile:
+          type: object
+          additionalProperties: true
+    HostedCommandRequest:
+      type: object
+      required: [commandType]
+      properties:
+        componentId:
+          type: string
+          format: uuid
+        commandType:
+          type: string
+        parameters:
+          type: object
+          additionalProperties: true
+    HostedCommandAccepted:
+      type: object
+      required: [commandId, status]
+      properties:
+        commandId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [accepted]
+    CommandRejected:
+      type: object
+      required: [status, reasonCode, message]
+      properties:
+        status:
+          type: string
+          enum: [rejected]
+        reasonCode:
+          type: string
+          enum: [edge_offline, safety_block, scope_denied, conflict_block]
+        message:
+          type: string
+    Alert:
+      type: object
+      required: [alertId, severity, category, message, status, createdAtUtc]
+      properties:
+        alertId:
+          type: string
+          format: uuid
+        severity:
+          type: string
+          enum: [info, warning, critical]
+        category:
+          type: string
+        message:
+          type: string
+        status:
+          type: string
+          enum: [open, acknowledged, resolved]
+        createdAtUtc:
+          type: string
+          format: date-time
+    AuditRecord:
+      type: object
+      required: [auditId, actorId, action, outcome, occurredAtUtc]
+      properties:
+        auditId:
+          type: string
+          format: uuid
+        actorId:
+          type: string
+          format: uuid
+        action:
+          type: string
+        outcome:
+          type: string
+          enum: [success, blocked, failure]
+        reason:
+          type: string
+        occurredAtUtc:
+          type: string
+          format: date-time

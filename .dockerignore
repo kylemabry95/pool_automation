@@ -1,0 +1,26 @@
+# VCS and editor
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Dependencies and build outputs
+node_modules/
+dist/
+build/
+coverage/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment and logs
+.env
+.env.*
+*.log
+*.log*
+
+# Docker metadata
+Dockerfile*
+.dockerignore

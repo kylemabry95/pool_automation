@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pool-automation.local/schemas/telemetry_event.schema.json",
+  "title": "TelemetryEvent",
+  "type": "object",
+  "required": [
+    "event_id",
+    "tenant_id",
+    "pool_id",
+    "event_type",
+    "payload",
+    "event_time_utc",
+    "ingest_time_utc",
+    "dedupe_key"
+  ],
+  "properties": {
+    "event_id": {"type": "string", "format": "uuid"},
+    "tenant_id": {"type": "string", "format": "uuid"},
+    "pool_id": {"type": "string", "format": "uuid"},
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "sensor_update",
+        "command_applied",
+        "command_rejected",
+        "component_fault",
+        "sync_status"
+      ]
+    },
+    "payload": {"type": "object"},
+    "event_time_utc": {"type": "string", "format": "date-time"},
+    "ingest_time_utc": {"type": "string", "format": "date-time"},
+    "dedupe_key": {"type": "string"}
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pool-automation.local/schemas/command_envelope.schema.json",
+  "title": "CommandEnvelope",
+  "type": "object",
+  "required": [
+    "command_id",
+    "pool_id",
+    "source",
+    "command_type",
+    "requested_at_utc",
+    "safety_evaluation",
+    "execution_status"
+  ],
+  "properties": {
+    "command_id": {"type": "string", "format": "uuid"},
+    "pool_id": {"type": "string", "format": "uuid"},
+    "target_component_id": {"type": ["string", "null"], "format": "uuid"},
+    "source": {
+      "type": "string",
+      "enum": ["local_rule", "local_operator", "hosted_operator"]
+    },
+    "command_type": {"type": "string"},
+    "requested_at_utc": {"type": "string", "format": "date-time"},
+    "safety_evaluation": {"type": "string", "enum": ["approved", "blocked"]},
+    "blocked_reason": {"type": ["string", "null"]},
+    "execution_status": {
+      "type": "string",
+      "enum": ["pending", "applied", "rejected", "failed"]
+    }
+  }
+}
