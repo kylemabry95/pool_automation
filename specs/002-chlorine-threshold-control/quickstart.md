@@ -106,14 +106,41 @@
 - ✅ Alert lifecycle tracked (creation, resolution)
 
 ## Scenario 4: GPIO Mapping Recovery After Restart
-1. Save GPIO mappings for the chlorine sensor and pump.
-2. Restart the controller.
-3. Confirm the mappings are restored.
-4. Confirm the chlorine reading and threshold rule still function.
 
-Expected outcomes:
-- GPIO mappings persist across restart.
-- The chlorine control workflow remains operational.
+**Objective**: Validate that GPIO pin mappings persist across edge controller restart, enabling recovery of chlorine hardware configuration.
+
+**Prerequisites**:
+- Chlorine sensor configured on GPIO pin 17
+- Chlorine pump configured on GPIO pin 22
+- GPIO mappings persisted in edge controller's configuration store
+- Edge controller can be restarted safely
+
+**Steps**:
+1. Configure chlorine sensor on GPIO pin 17 and pump on GPIO pin 22.
+2. Verify mappings are stored in edge/src/sync/queue.py persistence layer.
+3. Report a chlorine reading from the sensor to verify hardware works.
+4. Gracefully restart the edge controller.
+2. Restart the controller.
+5. After restart, verify GPIO mappings are restored from persistent store.
+6. Confirm sensor can report new readings (GPIO still functional).
+7. Verify threshold rule re-evaluates with fresh readings.
+8. Check edge controller logs for successful mapping recovery (no conflicts logged).
+
+**Expected Outcomes**:
+- GPIO mappings persist in database/configuration file across restart
+- Sensor and pump GPIO pins correctly restored
+- Chlorine control workflow (monitoring + threshold) resumes without operator intervention
+- No GPIO pin conflicts detected on recovery
+- Telemetry queue survives restart and resumes sync
+
+**Success Criteria**:
+- ✅ GPIO mappings restored after restart
+- ✅ Sensor reading functional post-restart
+- ✅ Threshold rule active without reconfiguration
+- ✅ No conflict detection errors in logs
+- ✅ Offline telemetry queues preserved
+
+*** End Patch
 
 ## Scenario 5: Offline Operation
 1. Disconnect the Raspberry Pi from the network.

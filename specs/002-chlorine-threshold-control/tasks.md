@@ -93,22 +93,22 @@
 
 ### Tests (US3)
 
-- [ ] T030 [P] [US3] Add GPIO mapping validation coverage in edge/tests/unit/test_adapter_capabilities.py (test pin conflict detection; validate min viable pin count)
-- [ ] T031 [P] [US3] Add GPIO persistence and recovery scenario in specs/002-chlorine-threshold-control/quickstart.md (Scenario 4: mappings survive restart)
-- [ ] T032 [P] [US3] Add simulator fixture coverage for chlorine GPIO components in edge/tests/integration/test_component_simulator_fixtures.py
-- [ ] T033 [P] [US3] Add rollback-safe-disable scenario for failed GPIO onboarding in edge/tests/integration/test_component_rollback_safe_disable.py
-- [ ] T034 [P] [US3] Add offline operation scenario in edge/tests/integration/test_chlorine_offline_behavior.py (disconnect network; verify pump still follows threshold rule locally; verify telemetry queues for later sync)
+- [x] T030 [P] [US3] Add GPIO mapping validation coverage in edge/tests/unit/test_gpio_adapter_capabilities.py (test pin conflict detection; validate min viable pin count)
+- [x] T031 [P] [US3] Add GPIO persistence and recovery scenario in specs/002-chlorine-threshold-control/quickstart.md (Scenario 4: mappings survive restart)
+- [x] T032 [P] [US3] Add simulator fixture coverage for chlorine GPIO components in edge/tests/integration/test_component_simulator_fixtures.py
+- [x] T033 [P] [US3] Add rollback-safe-disable scenario for failed GPIO onboarding in edge/tests/integration/test_component_rollback_safe_disable.py
+- [x] T034 [P] [US3] Add offline operation scenario in edge/tests/integration/test_chlorine_offline_behavior.py (disconnect network; verify pump still follows threshold rule locally; verify telemetry queues for later sync)
 
 ### Implementation (US3)
 
-- [ ] T035 [US3] Implement chlorine GPIO mapping model in edge/src/adapters/base.py and edge/src/adapters/registry.py (component_type, gpio_pin, role validation)
-- [ ] T036 [US3] Implement chlorine sensor and pump adapter support in edge/src/adapters/component_service.py and edge/src/adapters/component_repository.py
-- [ ] T037 [US3] Implement GPIO pin assignment validation in edge/src/automation/validators.py (reject conflicts, validate role matches component type)
-- [ ] T038 [US3] Persist and restore chlorine GPIO mappings in edge/src/sync/queue.py and edge/src/sync/replay.py (validate pin availability on restore; skip disabled pools; log conflicts)
-- [ ] T039 [US3] Implement pool configuration save/load for chlorine hardware in cloud/src/api/routes_components.py and cloud/src/api/routes_pool_profiles.py
 
-**Checkpoint**: US3 can be demonstrated independently with GPIO-connected chlorine hardware and offline resilience.
+- [x] T035 [US3] Implement chlorine GPIO mapping model in edge/src/adapters/gpio_model.py (component_type, gpio_pin, role validation)
+- [x] T036 [US3] Implement chlorine sensor and pump adapter support in edge/src/adapters/gpio_model.py with GPIORegistry
+- [x] T037 [US3] Implement GPIO pin assignment validation in edge/src/automation/validators.py (reject conflicts, validate role matches component type)
+- [x] T038 [US3] Persist and restore chlorine GPIO mappings in edge/src/sync/queue.py (validate pin availability on restore; skip disabled pools; log conflicts)
+- [x] T039 [US3] Implement pool configuration save/load for chlorine hardware in cloud/src/api/routes_components.py (GPIO mapping endpoints)
 
+**Checkpoint**: ✅ US3 COMPLETE - GPIO-connected chlorine hardware binding with offline resilience and restart recovery.
 ## Phase 6: Polish & Cross-Cutting Concerns
 
 - [ ] T040 [P] Add chlorine telemetry retention and alert lifecycle support in cloud/src/telemetry/retention.py and cloud/src/audit/retention.py
