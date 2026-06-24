@@ -1,6 +1,7 @@
 <!--
 Sync Impact Report
 - Version change: template placeholder -> 1.0.0
+- Version change: 1.0.0 -> 1.1.0
 - Modified principles:
 	- principle slot 1 -> I. Safety-First Automation Control
 	- principle slot 2 -> II. Modular Pool Component Model
@@ -10,6 +11,9 @@ Sync Impact Report
 - Added sections:
 	- Technical and Security Standards
 	- Delivery Workflow and Quality Gates
+- Added requirements:
+	- feature work must begin on a dedicated branch
+	- all user-facing documentation files must be updated when a feature is complete
 - Removed sections:
 	- None
 - Templates requiring updates:
@@ -78,8 +82,12 @@ automation software requires confidence under real-world fault conditions.
 - Specs and plans MUST map requirements to both edge behavior and hosted dashboard impact.
 - Work for any new component type MUST include contract definitions, simulator or fixture
 	strategy, and rollback/safe-disable behavior.
+- Feature work MUST begin on a dedicated branch created for that feature before any
+	implementation changes are made.
 - Pull requests MUST include evidence of safety checks, offline behavior validation,
 	and multi-pool authorization verification when applicable.
+- When a feature is fully implemented, all user-facing documentation files that describe
+	the affected behavior MUST be updated to reflect the change.
 - Release notes MUST declare schema changes, control-rule changes, and migration steps for
 	edge agents and hosted services.
 - No feature is complete until observability hooks (logs/metrics/events) and operational
@@ -101,4 +109,4 @@ Compliance review expectations:
 - Every PR review MUST verify changed code and tests against applicable principles.
 - Violations require documented exceptions with rationale, owner, and expiry/remediation.
 
-**Version**: 1.0.0 | **Ratified**: 2026-06-24 | **Last Amended**: 2026-06-24
+**Version**: 1.1.0 | **Ratified**: 2026-06-24 | **Last Amended**: 2026-06-24
