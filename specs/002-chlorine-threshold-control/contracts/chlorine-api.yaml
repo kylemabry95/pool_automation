@@ -1,0 +1,160 @@
+openapi: 3.1.0
+info:
+  title: Chlorine Threshold Control API
+  version: 0.1.0
+  description: Contract for viewing chlorine readings and configuring chlorine threshold control.
+servers:
+  - url: https://api.example.com
+paths:
+  /v1/pools/{poolId}/chlorine:
+    get:
+      summary: Get the latest chlorine reading and control state
+      parameters:
+        - in: path
+          name: poolId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Chlorine status payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChlorineStatus'
+  /v1/pools/{poolId}/chlorine-threshold:
+    put:
+      summary: Update the chlorine threshold for a pool
+      parameters:
+        - in: path
+          name: poolId
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChlorineThresholdUpdate'
+      responses:
+        '200':
+          description: Updated threshold state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChlorineThresholdState'
+  /v1/pools/{poolId}/chlorine-pump-override:
+    post:
+      summary: Manually activate the chlorine pump with operator override (bypasses threshold rule)
+      description: |
+        Allows an operator to manually activate the chlorine pump even if the threshold rule 
+        would not trigger it. Safety policy still applies - stale/invalid readings will block activation.
+      parameters:
+        - in: path
+          name: poolId
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ManualOverrideRequest'
+      responses:
+        '200':
+          description: Manual override initiated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManualOverrideResponse'
+        '400':
+          description: Override blocked due to safety policy (stale/invalid reading)
+components:
+  schemas:
+    ChlorineStatus:
+      type: object
+      required: [poolId, chlorineLevel, units, sensorStatus, readingQuality, pumpState, updatedAtUtc]
+      properties:
+        poolId:
+          type: string
+        chlorineLevel:
+          type: number
+          nullable: true
+          description: Current chlorine level in specified units; null if reading unavailable
+        units:
+          type: string
+          description: Chlorine measurement units (typically ppm)
+        sensorStatus:
+          type: string
+          enum: [active, disconnected, invalid, stale, unknown]
+          description: Status of the chlorine sensor and its connectivity
+        readingQuality:
+          type: string
+          enum: [valid, invalid, stale, missing]
+          description: Quality assessment of the most recent reading for safety evaluation
+        pumpState:
+          type: string
+          enum: [off, on, faulted, unknown]
+          description: Current state of the chlorine pump actuator
+        measuredAtUtc:
+          type: string
+          format: date-time
+          nullable: true
+          description: Timestamp when the chlorine reading was measured
+        updatedAtUtc:
+          type: string
+          format: date-time
+          description: Timestamp when this status was last updated
+    ChlorineThresholdUpdate:
+      type: object
+      required: [thresholdValue, automaticDosingEnabled]
+      properties:
+        thresholdValue:
+          type: number
+        automaticDosingEnabled:
+          type: boolean
+    ChlorineThresholdState:
+      type: object
+      required: [poolId, thresholdValue, automaticDosingEnabled, updatedAtUtc]
+      properties:
+        poolId:
+          type: string
+        thresholdValue:
+          type: number
+        automaticDosingEnabled:
+          type: boolean
+        updatedAtUtc:
+          type: string
+          format: date-time
+    ManualOverrideRequest:
+      type: object
+      required: [durationSeconds]
+      properties:
+        durationSeconds:
+          type: integer
+          minimum: 1
+          maximum: 3600
+          description: How long to activate pump (in seconds), max 1 hour for safety
+        notes:
+          type: string
+          description: Optional operator notes about why override is being activated
+    ManualOverrideResponse:
+      type: object
+      required: [poolId, overrideActive, activatedAtUtc, expiresAtUtc, readingQuality]
+      properties:
+        poolId:
+          type: string
+        overrideActive:
+          type: boolean
+        activatedAtUtc:
+          type: string
+          format: date-time
+        expiresAtUtc:
+          type: string
+          format: date-time
+        readingQuality:
+          type: string
+          enum: [valid, invalid, stale, missing]
+          description: Quality of reading at time of override request (may block activation)

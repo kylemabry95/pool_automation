@@ -10,6 +10,8 @@ Base path: `/v1`
 
 - `GET /v1/pools` - list pools visible to the caller
 - `GET /v1/pools/{poolId}/status` - get pool status and component state
+- `PUT /v1/pools/{poolId}/chlorine-threshold` - update chlorine threshold and automatic dosing setting
+- `POST /v1/pools/{poolId}/chlorine-pump-override` - request a manual chlorine pump override
 - `GET /v1/pools/{poolId}/alerts` - list alerts for a pool
 - `GET /v1/pools/{poolId}/audit` - list audit records for a pool
 - `POST /v1/pools/{poolId}/components` - register a component
@@ -29,6 +31,7 @@ Base path: `/local`
 
 - `GET /local/health` - edge service health
 - `GET /local/status` - local controller status
+- `GET /local/pools/{pool_id}/chlorine` - read the latest local chlorine status
 - `POST /local/manual-override` - submit a local manual override
 - `POST /local/pool-profiles` - create or update a local pool profile
 

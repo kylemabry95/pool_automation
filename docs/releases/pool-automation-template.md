@@ -1,4 +1,12 @@
-# Release Notes Template: Pool Automation Kit
+# Release Notes Template
+
+## Chlorine Feature Changes
+
+- Added chlorine sensor visibility to the dashboard.
+- Added threshold-based chlorine pump automation.
+- Added GPIO mapping persistence for chlorine sensor and pump hardware.
+- Default stale timeout is 300 seconds.
+- Manual override policy: blocked for stale, invalid, or missing readings.
 
 ## Summary
 - Release version:

@@ -16,6 +16,8 @@ Use the fleet overview to see all pools you can access, along with online/offlin
 
 Use the pool detail page to inspect alerts, review state, and confirm command outcomes.
 
+For chlorine-enabled pools, the pool detail view also shows the latest chlorine reading, reading quality, and pump automation state.
+
 ## Common Tasks
 
 ### View a pool
@@ -33,6 +35,8 @@ Submit a hosted command only when the pool is online and the command is allowed 
 ### Handle an alert
 
 If a safety alert appears, review the sensor or component state before retrying any actuator command.
+
+Chlorine safety alerts can indicate stale, invalid, or missing readings that block automatic dosing.
 
 ## Offline Behavior
 
